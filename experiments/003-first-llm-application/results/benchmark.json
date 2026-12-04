@@ -1,0 +1,26 @@
+{
+  "hardware": "Apple M3 Pro",
+  "memory_gb": 18,
+  "model": "qwen3:8b",
+  "context_window": 4096,
+  "runs": [
+    {
+      "latency": "8.770",
+      "loading": "4.859",
+      "tokens": "93",
+      "throughput": "25.62"
+    },
+    {
+      "latency": "3.699",
+      "loading": "0.001",
+      "tokens": "93",
+      "throughput": "25.48"
+    },
+    {
+      "latency": "3.676",
+      "loading": "0.001",
+      "tokens": "93",
+      "throughput": "25.65"
+    }
+  ]
+}

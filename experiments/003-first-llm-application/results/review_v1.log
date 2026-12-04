@@ -1,0 +1,80 @@
+
+--- CODE REVIEW ---
+The provided Git diff shows changes to the `users.py` file. Let's review it for **potential issues**, **security concerns**, and **code quality**.
+
+---
+
+### ✅ **Good Practices and Improvements**
+
+1. **Added a new function `average`**:
+   - This is a useful utility function.
+   - It has proper type hints (`list[float]` and `float` return type).
+   - It's well-written and idiomatic Python.
+
+---
+
+### ⚠️ **Potential Issues and Security Concerns**
+
+#### 1. **SQL Injection Vulnerability in `find_user`**
+- **Problem**: The original code used parameterized queries (`?`), which is safe. However, the **updated code** uses a **string interpolation** (`f"SELECT ... WHERE username = '{username}'"`) instead of parameterized queries.
+- **Risk**: This is a **major security vulnerability** — it's susceptible to **SQL injection** attacks.
+- **Fix**: Use parameterized queries again.
+
+#### 2. **Not Closing the Connection**
+- The original code explicitly closed the connection, which is good practice.
+- The updated code **does not close the connection**, which can lead to **connection leaks**.
+- **Fix**: Add `conn.close()` after the query.
+
+---
+
+### ✅ **Code Quality and Readability**
+
+- The code is otherwise clean and readable.
+- The `average` function is well-written and should be fine.
+
+---
+
+### ✅ **Suggested Fixes**
+
+Here's the corrected version of the `find_user` function:
+
+```python
+def find_user(username: str):
+    conn = sqlite3.connect("users.db")
+    query = "SELECT * FROM users WHERE username = ?"
+    result = conn.execute(query, (username,)).fetchone()
+    conn.close()
+    return result
+```
+
+---
+
+### ✅ **Final Thoughts**
+
+- The **`average`** function is good.
+- The **`find_user`** function has **serious security issues** due to SQL injection and **connection leaks**.
+- You should **revert the `find_user` function** to use parameterized queries and ensure the connection is closed.
+
+---
+
+### ✅ Summary of Issues
+
+| Issue | Description |
+|------|-------------|
+| ✅ Good | `average` function is well-written |
+| ⚠️ Security | SQL injection vulnerability in `find_user` |
+| ⚠️ Resource Leak | Connection not closed in `find_user` |
+
+---
+
+### ✅ Recommendation
+
+Revert the `find_user` function to use parameterized queries and ensure the connection is closed.
+
+--- METRICS ---
+Model: qwen3:8b
+Latency: 27.897s
+Input tokens: 193
+Output tokens: 538
+Stop reason: stop
+Throughput: 24.59 tokens/s

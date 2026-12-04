@@ -1,0 +1,24 @@
+
+--- CODE REVIEW ---
+**Severity: HIGH**  
+**Description:** SQL injection vulnerability.  
+**Evidence:** The code constructs an SQL query string using string formatting (`f"SELECT ... WHERE username = '{username}'"`), which allows an attacker to inject malicious SQL by providing a malicious `username` value.  
+**Recommended Correction:** Use parameterized queries (as in the original code) to prevent SQL injection. Replace the unsafe string formatting with parameterized query execution.
+
+**Severity: LOW**  
+**Description:** Resource leak (database connection not closed).  
+**Evidence:** The original code closes the connection, but the modified code does not.  
+**Recommended Correction:** Ensure the database connection is closed after use, either by using a `with` statement or explicitly calling `conn.close()`.
+
+**Severity: LOW**  
+**Description:** Missing error handling.  
+**Evidence:** The function does not handle potential exceptions (e.g., database errors, division by zero in `average`).  
+**Recommended Correction:** Add try-except blocks to handle exceptions and ensure robust error handling.
+
+--- METRICS ---
+Model: qwen3:8b
+Latency: 10.396s
+Input tokens: 316
+Output tokens: 212
+Stop reason: stop
+Throughput: 23.44 tokens/s

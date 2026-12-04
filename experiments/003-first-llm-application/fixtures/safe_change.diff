@@ -1,0 +1,11 @@
+
+diff --git a/calculations.py b/calculations.py
+--- a/calculations.py
++++ b/calculations.py
+@@ -1,2 +1,5 @@
+ def average(values: list[float]) -> float:
++    if not values:
++        raise ValueError("values must not be empty")
++
+     return sum(values) / len(values)
+
