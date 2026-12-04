@@ -30,3 +30,7 @@ The repository is at the documentation bootstrap stage. Its first experiment rec
 ## Technical publications
 
 The [articles index](articles/README.md) will link to public technical writing as it is released. There are no published articles yet.
+
+## Licence
+
+This repository is licensed under the [Apache License 2.0](LICENSE).
